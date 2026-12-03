@@ -41,13 +41,13 @@ function PostDetails() {
   // L4 => View
   return (
     <section className="flex flex-col gap-8">
-      <article className="mx-auto flex w-full max-w-4xl flex-col gap-6 rounded-2xl border border-line bg-surface p-5 shadow-sm max-md:p-4">
+      <article className="mx-auto flex w-full max-w-4xl flex-col gap-6 rounded-2xl border border-line bg-surface p-8 shadow-sm max-md:p-5">
         <header className="flex items-center justify-between gap-3 border-b border-line pb-4 max-md:flex-col max-md:items-start">
           <div className="flex items-center gap-3">
             <Avatar initials="SM" />
             <div className="flex flex-col leading-tight">
               <span className="font-bold text-ink">Sara Mostafa</span>
-              <time className="text-sm text-ink/60">Nov 28, 2026</time>
+              <time className="text-sm text-muted">Nov 28, 2026</time>
             </div>
           </div>
           <div className="flex flex-wrap gap-2 max-md:w-full">
@@ -65,9 +65,9 @@ function PostDetails() {
           </div>
         </header>
 
-        <h1 className="text-3xl font-bold text-ink max-md:text-2xl">Designing calm interfaces that scale</h1>
+        <h1 className="text-4xl font-bold text-ink max-lg:text-3xl max-md:text-2xl">Designing calm interfaces that scale</h1>
 
-        <div className="flex flex-col gap-4 text-ink/80">
+        <div className="flex flex-col gap-4 text-ink">
           <p>
             Calm interfaces are not empty interfaces. They are deliberate: fewer competing
             actions, a clear hierarchy, and enough breathing room for the content to lead the way.
@@ -88,15 +88,15 @@ function PostDetails() {
           <button
             type="button"
             aria-label="Unlike this post (24 likes)"
-            className="flex items-center gap-1.5 rounded-full bg-red-50 px-3 py-1.5 text-sm font-bold text-red-600"
+            className="flex items-center gap-1.5 rounded-full bg-danger-soft px-3 py-1.5 text-sm font-bold text-danger"
           >
-            <Heart className="size-4" aria-hidden="true" />
+            <Heart className="size-4" aria-hidden="true" fill="currentColor" />
             24
           </button>
           <button
             type="button"
             aria-label="View 4 comments"
-            className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold text-ink/70 hover:bg-slate-50 hover:text-ink"
+            className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-bold text-muted hover:bg-canvas hover:text-ink"
           >
             <MessageCircle className="size-4" aria-hidden="true" />
             4
@@ -106,7 +106,7 @@ function PostDetails() {
 
       <section className="mx-auto flex w-full max-w-4xl flex-col gap-4">
         <h2 className="text-xl font-bold text-ink">Comments (4)</h2>
-        <form className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-4 shadow-sm">
+        <form className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 shadow-sm max-md:p-4">
           <FormField
             id="comment-body"
             label="Add a comment"

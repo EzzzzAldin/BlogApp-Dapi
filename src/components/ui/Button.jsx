@@ -4,10 +4,10 @@ function Button({ variant = "primary", size = "md", type = "button", block = fal
     variant === "secondary"
       ? "border border-line bg-surface text-ink hover:border-primary hover:text-primary"
       : variant === "danger"
-        ? "bg-red-600 text-white hover:bg-red-700"
+        ? "bg-danger text-white hover:bg-danger-strong"
         : variant === "danger-ghost"
-          ? "border border-red-200 bg-transparent text-red-600 hover:bg-red-50"
-          : "bg-primary text-white hover:bg-primary/90";
+          ? "border border-danger-soft bg-transparent text-danger hover:bg-danger-soft"
+          : "bg-primary text-white hover:bg-primary-strong";
   const sizeClass = size === "sm" ? "px-3 py-1.5 text-xs" : "px-4 py-2.5 text-sm";
   const blockClass = block ? "w-full" : "";
 

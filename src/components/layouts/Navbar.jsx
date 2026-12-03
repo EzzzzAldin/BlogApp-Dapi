@@ -4,8 +4,9 @@ import { PencilLine, LogOut, Menu, X } from "lucide-react";
 const navLinks = [
   { to: "/", label: "Feed" },
   { to: "/posts/new", label: "New Post" },
-  { to: "/notifications", label: "Notifications", badge: 5 },
+  { to: "/notifications", label: "Notifications", badge: 3 },
   { to: "/profile", label: "Profile" },
+  { to: "/admin", label: "Admin" },
 ];
 function Navbar() {
   // L1
@@ -17,12 +18,12 @@ function Navbar() {
   // L4 => JSx
   return (
     <header className="border-b border-line bg-surface">
-      <div className="max-w-page mx-auto flex items-center justify-between px-4 py-4 max-md: flex-wrap">
+      <div className="max-w-page mx-auto flex items-center justify-between gap-4 px-4 py-4 max-md:flex-wrap max-md:gap-2 max-md:py-3">
         <Link
           to="/"
-          className="text-2xl font-bold text-ink flex items-center gap-2"
+          className="flex items-center gap-2 text-lg font-black text-ink"
         >
-          <PencilLine className="size-6 text-primary" />
+          <PencilLine className="size-9 rounded-lg bg-primary p-2 text-white" aria-hidden="true" />
           Blog
         </Link>
         <button
@@ -42,16 +43,16 @@ function Navbar() {
           aria-label="Main navigation"
           className={`max-md:w-full ${isOpen ? "" : "max-md:hidden"}`}
         >
-          <ul className="flex items-center gap-6 text-sm text-ink max-md:gap-3 max-md:pt-4 max-md:flex-col">
+          <ul className="flex flex-wrap items-center gap-0.5 text-sm text-muted max-md:w-full max-md:flex-col max-md:items-start max-md:pt-2">
             {navLinks.map((link) => (
               <li key={link.to}>
                 <Link
                   to={link.to}
-                  className="flex items-center gap-2 hover:text-primary"
+                  className="flex items-center gap-2 rounded-md px-3 py-2 font-bold text-muted hover:bg-primary-soft hover:text-primary"
                 >
                   {link.label}
                   {link.badge && (
-                    <span className="rounded-full bg-red-500 px-2 py-1 text-xs font-bold text-white">
+                    <span className="inline-flex min-w-5 items-center justify-center rounded-full bg-danger px-1.5 py-0.5 text-xs font-bold leading-none text-white">
                       {link.badge}
                     </span>
                   )}
@@ -61,10 +62,10 @@ function Navbar() {
             <li>
               <Link
                 to="/login"
-                className="flex items-center gap-2 hover:text-primary"
+                className="flex items-center gap-2 rounded-md px-3 py-2 font-bold text-danger hover:bg-danger-soft"
               >
                 Logout
-                <LogOut className="size-6 text-primary" />
+                <LogOut className="size-5" aria-hidden="true" />
               </Link>
             </li>
           </ul>

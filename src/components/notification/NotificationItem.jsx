@@ -8,7 +8,7 @@ function NotificationItem({ initials, message, postTitle, time, isRead = false }
       className={
         isRead
           ? "flex items-start gap-3 rounded-2xl border border-line bg-surface p-4"
-          : "flex items-start gap-3 rounded-2xl border border-line border-l-4 border-l-primary bg-primary/10 p-4"
+          : "flex items-start gap-3 rounded-2xl border border-line border-l-4 border-l-primary bg-primary-soft p-4"
       }
     >
       <Avatar initials={initials} size="sm" />
@@ -17,7 +17,7 @@ function NotificationItem({ initials, message, postTitle, time, isRead = false }
           <strong>{message}</strong> <span className="font-bold">«{postTitle}»</span>
         </p>
         <div className="flex flex-wrap items-center gap-2">
-          <time className="text-xs text-ink/60">{time}</time>
+          <time className="text-xs text-muted">{time}</time>
           {!isRead && <Badge variant="primary">Unread</Badge>}
         </div>
       </div>

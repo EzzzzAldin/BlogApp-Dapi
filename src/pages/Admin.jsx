@@ -67,8 +67,8 @@ function Admin() {
   return (
     <section className="flex flex-col gap-10">
       <header className="flex flex-col gap-1">
-        <h1 className="text-3xl font-bold text-ink max-md:text-2xl">Admin dashboard</h1>
-        <p className="text-sm text-ink/60">Manage users and posts across the blog.</p>
+        <h1 className="text-4xl font-bold text-ink max-lg:text-3xl max-md:text-2xl">Admin dashboard</h1>
+        <p className="text-sm text-muted">Manage users and posts across the blog.</p>
       </header>
 
       <section aria-label="Overview" className="grid grid-cols-3 gap-4 max-md:grid-cols-1">
@@ -77,11 +77,11 @@ function Admin() {
             key={stat.label}
             className="rounded-2xl border border-line bg-surface p-5 shadow-sm"
           >
-            <p className="text-sm font-bold text-ink/60">{stat.label}</p>
+            <p className="text-sm font-bold text-muted">{stat.label}</p>
             <p
               className={
                 stat.danger
-                  ? "mt-1 text-3xl font-bold text-red-600"
+                  ? "mt-1 text-3xl font-bold text-danger"
                   : "mt-1 text-3xl font-bold text-ink"
               }
             >
@@ -94,7 +94,7 @@ function Admin() {
       <section className="flex flex-col gap-3">
         <div className="flex flex-col gap-1">
           <h2 className="text-xl font-bold text-ink">Users</h2>
-          <p className="text-sm text-ink/60">6 recent accounts.</p>
+          <p className="text-sm text-muted">6 recent accounts.</p>
         </div>
         <UsersTable users={users} />
       </section>
@@ -102,7 +102,7 @@ function Admin() {
       <section className="flex flex-col gap-3">
         <div className="flex flex-col gap-1">
           <h2 className="text-xl font-bold text-ink">Posts</h2>
-          <p className="text-sm text-ink/60">4 recent posts.</p>
+          <p className="text-sm text-muted">4 recent posts.</p>
         </div>
         <PostsTable posts={posts} />
       </section>

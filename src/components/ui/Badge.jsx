@@ -4,12 +4,12 @@ function Badge({ variant = "primary", children }) {
     <span
       className={
         variant === "success"
-          ? "inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-bold text-emerald-700"
+          ? "inline-flex items-center rounded-full bg-success-soft px-2 py-0.5 text-xs font-bold text-success"
           : variant === "danger"
-            ? "inline-flex items-center rounded-full bg-red-50 px-2 py-0.5 text-xs font-bold text-red-600"
+            ? "inline-flex items-center rounded-full bg-danger-soft px-2 py-0.5 text-xs font-bold text-danger"
             : variant === "muted"
-              ? "inline-flex items-center rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-ink/60"
-              : "inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary"
+              ? "inline-flex items-center rounded-full border border-line bg-canvas px-2 py-0.5 text-xs font-bold text-muted"
+              : "inline-flex items-center rounded-full bg-primary-soft px-2 py-0.5 text-xs font-bold text-primary"
       }
     >
       {children}

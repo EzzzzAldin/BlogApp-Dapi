@@ -51,8 +51,8 @@ function Notifications() {
   return (
     <section className="flex flex-col gap-8">
       <header className="flex flex-col gap-1">
-        <h1 className="text-3xl font-bold text-ink max-md:text-2xl">Notifications</h1>
-        <p className="text-sm text-ink/60">3 unread notifications.</p>
+        <h1 className="text-4xl font-bold text-ink max-lg:text-3xl max-md:text-2xl">Notifications</h1>
+        <p className="text-sm text-muted">3 unread notifications.</p>
       </header>
       <section aria-label="Notification list">
         <ul className="flex flex-col gap-2">

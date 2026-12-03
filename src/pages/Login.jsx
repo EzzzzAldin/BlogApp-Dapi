@@ -7,9 +7,9 @@ function Login() {
   // L4 => View
   return (
     <AuthLayout>
-      <section className="rounded-2xl border border-line bg-surface p-6 shadow-sm">
+      <section className="rounded-2xl border border-line bg-surface p-8 shadow-sm max-md:p-6">
         <h1 className="text-2xl font-bold text-ink">Login</h1>
-        <p className="mt-0.5 text-sm text-ink/60">Welcome back. Sign in to continue.</p>
+        <p className="mt-0.5 text-sm text-muted">Welcome back. Sign in to continue.</p>
         <form className="mt-6 flex flex-col gap-4">
           <FormField
             id="login-email"
@@ -29,7 +29,7 @@ function Login() {
             Login
           </Button>
         </form>
-        <p className="mt-4 text-center text-sm text-ink/60">
+        <p className="mt-4 text-center text-sm text-muted">
           New here?{" "}
           <Link to="/register" className="font-bold text-primary hover:underline">
             Create account

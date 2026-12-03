@@ -5,10 +5,10 @@ function Alert({ variant = "danger", children }) {
       role="alert"
       className={
         variant === "success"
-          ? "rounded-lg bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-700"
+          ? "rounded-lg bg-success-soft px-4 py-3 text-sm font-bold text-success"
           : variant === "info"
-            ? "rounded-lg bg-primary/10 px-4 py-3 text-sm font-bold text-primary"
-            : "rounded-lg bg-red-50 px-4 py-3 text-sm font-bold text-red-600"
+            ? "rounded-lg bg-primary-soft px-4 py-3 text-sm font-bold text-primary"
+            : "rounded-lg bg-danger-soft px-4 py-3 text-sm font-bold text-danger"
       }
     >
       {children}

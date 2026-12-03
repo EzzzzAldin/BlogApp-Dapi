@@ -5,7 +5,7 @@ function PostsTable({ posts }) {
   return (
     <div className="overflow-x-auto rounded-2xl border border-line bg-surface">
       <table className="w-full min-w-2xl text-sm">
-        <thead className="bg-slate-50 text-xs uppercase tracking-wide text-ink/60">
+        <thead className="bg-canvas text-xs uppercase tracking-wider text-muted">
           <tr>
             <th scope="col" className="px-4 py-3 text-left">
               Title
@@ -25,8 +25,8 @@ function PostsTable({ posts }) {
           {posts.map((post) => (
             <tr key={post.title}>
               <td className="px-4 py-3 font-bold text-ink">{post.title}</td>
-              <td className="px-4 py-3 text-ink/70">{post.author}</td>
-              <td className="px-4 py-3 text-ink/70">
+              <td className="px-4 py-3 text-muted">{post.author}</td>
+              <td className="px-4 py-3 text-muted">
                 <time>{post.date}</time>
               </td>
               <td className="px-4 py-3">

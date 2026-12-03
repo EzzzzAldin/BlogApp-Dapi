@@ -7,9 +7,9 @@ function Register() {
   // L4 => View
   return (
     <AuthLayout>
-      <section className="rounded-2xl border border-line bg-surface p-6 shadow-sm">
+      <section className="rounded-2xl border border-line bg-surface p-8 shadow-sm max-md:p-6">
         <h1 className="text-2xl font-bold text-ink">Create account</h1>
-        <p className="mt-0.5 text-sm text-ink/60">Join the blog and start sharing your ideas.</p>
+        <p className="mt-0.5 text-sm text-muted">Join the blog and start sharing your ideas.</p>
         <form className="mt-6 flex flex-col gap-4">
           <FormField
             id="register-name"
@@ -43,7 +43,7 @@ function Register() {
             Register
           </Button>
         </form>
-        <p className="mt-4 text-center text-sm text-ink/60">
+        <p className="mt-4 text-center text-sm text-muted">
           Already have an account?{" "}
           <Link to="/login" className="font-bold text-primary hover:underline">
             Login

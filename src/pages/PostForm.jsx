@@ -7,10 +7,10 @@ function PostForm() {
   return (
     <section className="flex flex-col gap-8">
       <header className="flex flex-col gap-1">
-        <h1 className="text-3xl font-bold text-ink max-md:text-2xl">New Post</h1>
-        <p className="text-sm text-ink/60">This form is used for both creating and editing a post.</p>
+        <h1 className="text-4xl font-bold text-ink max-lg:text-3xl max-md:text-2xl">New Post</h1>
+        <p className="text-sm text-muted">This form is used for both creating and editing a post.</p>
       </header>
-      <form className="mx-auto flex w-full max-w-3xl flex-col gap-4 rounded-2xl border border-line bg-surface p-6 shadow-sm max-md:p-5">
+      <form className="mx-auto flex w-full max-w-3xl flex-col gap-4 rounded-2xl border border-line bg-surface p-8 shadow-sm max-md:p-6">
         <FormField
           id="post-title"
           label="Title"
