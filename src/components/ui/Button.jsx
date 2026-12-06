@@ -1,4 +1,4 @@
-function Button({ variant = "primary", size = "md", type = "button", block = false, children }) {
+function Button({ variant = "primary", size = "md", type = "button", block = false, disabled = false, onClick, children }) {
   // L4 => View
   const variantClass =
     variant === "secondary"
@@ -10,11 +10,14 @@ function Button({ variant = "primary", size = "md", type = "button", block = fal
           : "bg-primary text-white hover:bg-primary-strong";
   const sizeClass = size === "sm" ? "px-3 py-1.5 text-xs" : "px-4 py-2.5 text-sm";
   const blockClass = block ? "w-full" : "";
+  const disabledClass = disabled ? "cursor-not-allowed opacity-60" : "";
 
   return (
     <button
       type={type}
-      className={["inline-flex items-center justify-center gap-2 rounded-lg font-bold", variantClass, sizeClass, blockClass].join(" ")}
+      onClick={onClick}
+      disabled={disabled}
+      className={["inline-flex items-center justify-center gap-2 rounded-lg font-bold", variantClass, sizeClass, blockClass, disabledClass].join(" ")}
     >
       {children}
     </button>
