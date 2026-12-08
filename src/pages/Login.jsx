@@ -7,7 +7,8 @@ import AuthLayout from "../components/layouts/AuthLayout";
 import FormField from "../components/ui/FormField";
 import Button from "../components/ui/Button";
 import { loginSchema } from "../schemas/authSchema";
-import { loginMockUser } from "../data/mockUsers";
+import api from "../services/api";
+import Alert from "../components/ui/Alert";
 
 function Login() {
   // L1 => Global Data & States
@@ -19,21 +20,19 @@ function Login() {
     setError,
     formState: { errors },
   } = useForm({ resolver: zodResolver(loginSchema) });
-  // L2 => API Calls
+  // L2 => API Calls (GET Request)
   // L3 => Handler
-  const onSubmit = (data) => {
-    const result = loginMockUser(data.email, data.password);
-
-    if (result.status !== 200) {
+  const onSubmit = async (data) => {
+    try {
+      const res = await api.post("/auth/login", data);
+      login(res.data.user, res.data.token);
+      navigate("/");
+    } catch (error) {
       setError("root", {
         type: "server",
-        message: result.msg,
+        message: error.response?.data?.message || "Cannot Run Server",
       });
-      return;
     }
-
-    login(result.user, result.token);
-    navigate("/");
   };
   // L4 => View
   return (
@@ -47,6 +46,7 @@ function Login() {
           onSubmit={handleSubmit(onSubmit)}
           className="mt-6 flex flex-col gap-4"
         >
+          {errors.root && <Alert>{errors.root.message}</Alert>}
           <FormField
             id="login-email"
             label="Email"
