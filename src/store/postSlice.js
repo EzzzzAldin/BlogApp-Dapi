@@ -62,7 +62,7 @@ const postsSlice = createSlice({
   },
 });
 
-export const { postsCleared } = postsSlice.reducer;
+export const { postsCleared } = postsSlice.actions;
 
 export default postsSlice.reducer;
 
