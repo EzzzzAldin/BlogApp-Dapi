@@ -34,6 +34,18 @@ export const createPost = createAsyncThunk(
   },
 );
 
+export const toggleLike = createAsyncThunk(
+  "posts/toggleLike",
+  async (id, { rejectWithValue }) => {
+    try {
+      const res = await api.post(`/posts/${id}/like`);
+      return { id, ...res.data };
+    } catch (error) {
+      return rejectWithValue(getErrorMessage(error));
+    }
+  },
+);
+
 const postsSlice = createSlice({
   name: "posts",
   initialState,
@@ -58,6 +70,13 @@ const postsSlice = createSlice({
       })
       .addCase(createPost.fulfilled, (state, action) => {
         state.items = [action.payload, ...state.items];
+      })
+      .addCase(toggleLike.fulfilled, (state, action) => {
+        const post = state.items.find((item) => item.id === action.payload.id);
+        if (post) {
+          post.likedByMe = action.payload.liked;
+          post.likesCount = action.payload.likesCount;
+        }
       });
   },
 });

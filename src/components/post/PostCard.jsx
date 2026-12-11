@@ -1,8 +1,9 @@
-import { useState } from "react";
 import { Link } from "react-router";
 import { Heart, MessageCircle } from "lucide-react";
 import Avatar from "../ui/Avatar";
 // import styles from "./PostCard.module.css";
+import { useDispatch } from "react-redux";
+import { toggleLike } from "../../store/postSlice";
 
 function PostCard({
   id,
@@ -12,17 +13,19 @@ function PostCard({
   title,
   excerpt,
   likes,
+  likedByMe,
   comments,
 }) {
   // L1 => Data
-  const [liked, setLiked] = useState(false);
+  const dispatch = useDispatch();
+  const liked = likedByMe;
 
   // L3 => Logic
   const handleLike = () => {
-    setLiked(!liked);
+    dispatch(toggleLike(id));
   };
 
-  const likesCount = likes + (liked ? 1 : 0);
+  const likesCount = likes;
   const likesLabel = `${likesCount} ${likesCount === 1 ? "like" : "likes"}`;
   const commentsLabel = `${comments} ${comments === 1 ? "comment" : "comments"}`;
 

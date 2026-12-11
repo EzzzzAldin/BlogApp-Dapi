@@ -47,6 +47,7 @@ function Feed() {
             title={post.title}
             excerpt={post.content}
             likes={post.likesCount}
+            likedByMe={post.likedByMe}
             comments={post.commentsCount}
           />
         ))}

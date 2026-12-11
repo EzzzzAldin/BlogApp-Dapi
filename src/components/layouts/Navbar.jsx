@@ -1,24 +1,32 @@
 import { useState, useContext } from "react";
+import { useDispatch } from "react-redux";
 import authContext from "../../context/AuthContext";
 import { Link } from "react-router";
 import { PencilLine, LogOut, Menu, X } from "lucide-react";
+import { postsCleared } from "../../store/postSlice";
 const navLinks = [
   { to: "/", label: "Feed" },
   { to: "/posts/new", label: "New Post" },
   { to: "/notifications", label: "Notifications", badge: 3 },
   { to: "/profile", label: "Profile" },
-  { to: "/admin", label: "Admin" },
 ];
 function Navbar() {
   // L1
   const [isOpen, setIsOpen] = useState(false);
   const { user, logout } = useContext(authContext);
+  const dispatch = useDispatch();
 
   // L3 => Handler
   const toggleHandler = () => {
     setIsOpen(!isOpen);
   };
+
+  const handleLogout = () => {
+    logout();
+    dispatch(postsCleared());
+  };
   // L4 => JSx
+  console.log(user.role);
   return (
     <header className="border-b border-line bg-surface">
       <div className="max-w-page mx-auto flex items-center justify-between gap-4 px-4 py-4 max-md:flex-wrap max-md:gap-2 max-md:py-3">
@@ -54,7 +62,7 @@ function Navbar() {
               <li key={link.to}>
                 <Link
                   to={link.to}
-                  className="flex items-center gap-2 rounded-md px-3 py-2 font-bold text-muted hover:bg-primary-soft hover:text-primary"
+                  className={`flex items-center gap-2 rounded-md px-3 py-2 font-bold text-muted hover:bg-primary-soft hover:text-primary`}
                 >
                   {link.label}
                   {link.badge && (
@@ -65,6 +73,18 @@ function Navbar() {
                 </Link>
               </li>
             ))}
+            {user.role === "admin" ? (
+              <li key="/admin">
+                <Link
+                  to="/admin"
+                  className={`flex items-center gap-2 rounded-md px-3 py-2 font-bold text-muted hover:bg-primary-soft hover:text-primary`}
+                >
+                  Admin
+                </Link>
+              </li>
+            ) : (
+              ""
+            )}
             {user ? (
               <li>
                 <span className="px-3 py-2 font-bold text-ink">
@@ -72,7 +92,7 @@ function Navbar() {
                 </span>
                 <Link
                   to="/login"
-                  onClick={logout}
+                  onClick={handleLogout}
                   className="flex items-center gap-2 rounded-md px-3 py-2 font-bold text-danger hover:bg-danger-soft"
                 >
                   Logout
